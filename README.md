@@ -39,6 +39,12 @@ The optional **← / →** controls beside **01 / 02** play *Gravel Shift*. GSAP
 
 See the [motion reference kit](docs/motion-reference-kit.md) for GitHub/GitLab source, demos, license notes, and an AI-agent implementation brief.
 
+`halvenmotos/` holds a separate, self-contained motion study: a one-screen paint
+carousel for a fictional superbike brand, built as a single HTML file with no
+libraries and no build step (one WebGL canvas, vanilla JS, Web Animations API). It
+is not part of the storefront build. Serve it with
+`node scripts/serve-hero.mjs 4173` and read [halvenmotos/README.md](halvenmotos/README.md).
+
 ## Preview or deploy
 
 - After `npm run build`, run `npm run preview` to check the production files locally. On a static host, enable extensionless `.html` URLs and set `404.html` as the error document. Do not add a catch-all rewrite to `index.html`.

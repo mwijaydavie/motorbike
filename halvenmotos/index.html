@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HalvenMotos | Ride Out</title>
+<meta name="description" content="HalvenMotos superbikes in four satin pearl paints: magenta satin, deep sapphire, cocoa copper and violet pearl.">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#782956">
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2">
+<link rel="preload" as="image" crossorigin href="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_131809_0c1477f1-f13a-4b07-84e4-6ad1f33c15c5.png&amp;w=3840&amp;q=85">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{
+  font-family:"Albert Sans";
+  font-style:normal;
+  font-weight:400 600;
+  font-display:swap;
+  src:url(https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ---------- tokens ---------- */
+:root{
+  --magenta:#782956;
+  --ink:#1d222b;
+  --muted:#4b4f57;
+  --panel:rgba(246,246,246,.94);
+  --arrow:#ffe100;
+  --arrow-ink:#16140a;
+  --divider:rgba(29,34,43,.11);
+  --dot:rgba(255,255,255,.29);
+  --white:#ffffff;
+  --u:1px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  overflow:hidden;
+  overscroll-behavior:none;
+  background:var(--magenta);
+  color:var(--ink);
+  font-family:"Albert Sans",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-size-adjust:100%;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.panel :focus-visible{outline-color:var(--ink)}
+svg{display:block}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--magenta);
+}
+
+.dots{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+  background-image:radial-gradient(circle,var(--dot) 0 1.15px,transparent 1.75px);
+  background-size:45.4px 41px;
+  -webkit-mask-image:linear-gradient(#000 25%,transparent 100%);
+  mask-image:linear-gradient(#000 25%,transparent 100%);
+}
+
+.word{
+  position:absolute;
+  left:50%;
+  top:12%;
+  width:min(94%,1357px);
+  aspect-ratio:1357 / 198.5;
+  transform:translateX(-50%);
+  z-index:1;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.word svg{width:100%;height:100%;overflow:visible}
+.word text{fill:var(--white);font-family:"Albert Sans",Arial,sans-serif;font-weight:450}
+
+.bikes{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+.drag{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  touch-action:pan-y;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.drag.grabbing{cursor:grabbing}
+
+/* ---------- nav (wide tier is the base) ---------- */
+.nav{position:absolute;top:0;left:0;width:100%;height:calc(72 * var(--u));z-index:4;pointer-events:none}
+.nav button{pointer-events:auto}
+.menu{
+  position:absolute;
+  left:calc(31.5 * var(--u));
+  top:calc(15.5 * var(--u));
+  width:max(30px,calc(40 * var(--u)));
+  height:max(30px,calc(40 * var(--u)));
+  border-radius:50%;
+  background:var(--white);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+}
+.menu svg{width:max(10px,calc(12 * var(--u)));height:max(8px,calc(10 * var(--u)));fill:none;stroke:currentColor;stroke-width:1.5}
+.logo{
+  position:absolute;
+  left:50%;
+  top:calc(35.8 * var(--u));
+  transform:translate(-50%,-50%);
+  margin-left:calc(-1.5 * var(--u));
+  font-size:max(15px,calc(22.2 * var(--u)));
+  font-weight:400;
+  color:var(--white);
+  line-height:1;
+  letter-spacing:.032em;
+  white-space:nowrap;
+}
+.logo sup{font-size:.72em;line-height:0;vertical-align:.38em;letter-spacing:0}
+.contact{
+  position:absolute;
+  right:calc(40 * var(--u));
+  top:calc(17 * var(--u));
+  width:max(92px,calc(127 * var(--u)));
+  height:max(28px,calc(39 * var(--u)));
+  border-radius:99px;
+  background:var(--white);
+  color:var(--ink);
+  font-size:max(11px,calc(12.6 * var(--u)));
+  font-weight:540;
+  letter-spacing:.024em;
+  white-space:nowrap;
+  display:grid;
+  place-items:center;
+}
+
+/* ---------- arrows ---------- */
+.arrow{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--arrow);
+  color:var(--arrow-ink);
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  z-index:5;
+}
+.arrow::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.arrow-prev{left:16%;top:53%}
+.arrow-next{left:84%;top:53%}
+.arrow svg{width:40%;height:40%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- spec row ---------- */
+.panel{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(29 * var(--u));
+  width:min(calc(100% - 48px),max(calc(1313 * var(--u)),880px));
+  padding:calc(16 * var(--u)) calc(29 * var(--u)) calc(13.5 * var(--u)) calc(32 * var(--u));
+  border-radius:max(12px,calc(17 * var(--u)));
+  background:var(--panel);
+  color:var(--ink);
+  z-index:4;
+}
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  height:max(24px,calc(30 * var(--u)));
+}
+.panel-title{font-size:max(13px,calc(18 * var(--u)));font-weight:435;letter-spacing:-.013em;line-height:1}
+.panel-cta{
+  flex:none;
+  width:max(100px,calc(135 * var(--u)));
+  height:max(24px,calc(30 * var(--u)));
+  border-radius:99px;
+  background:var(--white);
+  box-shadow:0 2px 8px rgba(20,20,30,.07);
+  font-size:max(11px,calc(12.5 * var(--u)));
+  font-weight:530;
+  letter-spacing:.006em;
+  white-space:nowrap;
+  display:grid;
+  place-items:center;
+}
+.specs{
+  list-style:none;
+  display:grid;
+  grid-template-columns:
+    minmax(max-content,186fr) minmax(max-content,223fr) minmax(max-content,223fr)
+    minmax(max-content,212fr) minmax(max-content,229fr) minmax(max-content,176fr);
+  margin-top:calc(20 * var(--u));
+}
+.spec{
+  position:relative;
+  display:grid;
+  grid-template-columns:max(15px,calc(18 * var(--u))) max-content;
+  align-items:center;
+  gap:calc(15 * var(--u));
+  padding:calc(2 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) calc(47 * var(--u));
+}
+.spec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--divider)}
+.spec[data-row-start]::before{display:none}
+.spec-icon{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.spec-text{line-height:1.2;min-width:0}
+.spec dt{color:var(--muted);font-weight:400;white-space:nowrap;font-size:max(11px,calc(12.9 * var(--u)));letter-spacing:-.02em}
+.spec dd{color:var(--ink);font-weight:560;letter-spacing:.008em;white-space:nowrap;font-size:max(11.5px,calc(14.5 * var(--u)));margin-top:calc(7.5 * var(--u))}
+
+/* ---------- short tier ---------- */
+.hero.short .nav{height:56px}
+.hero.short .menu{left:14px;top:9px;width:32px;height:32px}
+.hero.short .logo{top:25px;font-size:16px}
+.hero.short .contact{right:14px;top:10px;width:98px;height:30px;font-size:11.5px}
+.hero.short .panel{bottom:8px;width:min(calc(100% - 20px),960px);padding:6px 10px 7px;border-radius:12px}
+.hero.short .panel-head{height:26px}
+.hero.short .panel-title{font-size:13px}
+.hero.short .panel-cta{width:100px;height:24px;font-size:11px}
+.hero.short .specs{grid-template-columns:repeat(6,minmax(max-content,1fr));margin-top:4px}
+.hero.short.cols-3 .specs{grid-template-columns:repeat(3,minmax(max-content,1fr));row-gap:3px}
+.hero.short .spec{grid-template-columns:15px max-content;gap:6px;padding:1px 4px 1px 9px}
+.hero.short .spec dt{font-size:11px}
+.hero.short .spec dd{font-size:11.5px;margin-top:1px}
+
+/* ---------- tall tier ---------- */
+.hero.tall .nav{height:56px}
+.hero.tall .menu{left:16px;top:13px;width:34px;height:34px}
+.hero.tall .logo{top:30px;font-size:17px}
+.hero.tall .contact{right:16px;top:14px;width:98px;height:32px;font-size:11.5px}
+.hero.tall .panel{
+  bottom:max(10px,env(safe-area-inset-bottom));
+  width:calc(100% - 20px);
+  max-width:780px;
+  padding:10px 12px 11px;
+  border-radius:14px;
+}
+.hero.tall .panel-head{height:30px}
+.hero.tall .panel-title{font-size:15px}
+.hero.tall .panel-cta{width:108px;height:28px;font-size:11.5px}
+.hero.tall .specs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px;margin-top:7px}
+.hero.tall.cols-3 .specs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+.hero.tall .spec{grid-template-columns:16px max-content;gap:8px;padding:1px 2px 1px 12px}
+.hero.tall .spec dt{font-size:11.5px}
+.hero.tall .spec dd{font-size:13px;margin-top:2px}
+
+/* tall + roomy */
+.hero.tall.roomy .panel{padding:16px 15px 18px;border-radius:17px}
+.hero.tall.roomy .panel-head{height:30px}
+.hero.tall.roomy .panel-title{font-size:17px}
+.hero.tall.roomy .panel-cta{width:116px;height:32px;font-size:12px}
+.hero.tall.roomy .specs{row-gap:16px;margin-top:14px}
+.hero.tall.roomy .spec dt{font-size:12.5px}
+.hero.tall.roomy .spec dd{font-size:14.5px;margin-top:3px}
+.hero.tall.roomy.cols-3 .specs{row-gap:16px}
+
+/* tall + narrow (after roomy: label drops back to 11px) */
+.hero.tall.narrow .menu{left:10px}
+.hero.tall.narrow .logo{font-size:14px;letter-spacing:.01em}
+.hero.tall.narrow .contact{right:10px;width:86px;height:32px;font-size:11px}
+.hero.tall.narrow .spec{gap:6px;padding-left:8px}
+.hero.tall.narrow .spec dt{font-size:11px;letter-spacing:0}
+
+/* tall + tablet */
+.hero.tall.tablet .menu{left:24px;top:20px;width:46px;height:46px}
+.hero.tall.tablet .menu svg{width:15px;height:12px}
+.hero.tall.tablet .logo{top:43px;font-size:25px}
+.hero.tall.tablet .contact{right:24px;top:21px;width:134px;height:44px;font-size:14.5px}
+.hero.tall.tablet .panel{bottom:24px;width:calc(100% - 40px);max-width:960px;padding:24px 26px 28px;border-radius:22px}
+.hero.tall.tablet .panel-head{height:42px}
+.hero.tall.tablet .panel-title{font-size:23px}
+.hero.tall.tablet .panel-cta{width:146px;height:42px;font-size:14.5px}
+.hero.tall.tablet .specs{row-gap:28px;margin-top:24px}
+.hero.tall.tablet .spec{grid-template-columns:22px max-content;gap:12px;padding-left:20px}
+.hero.tall.tablet .spec dt{font-size:15px}
+.hero.tall.tablet .spec dd{font-size:18px;margin-top:5px}
+
+/* ---------- row-start padding (last, so it beats every tier rule) ---------- */
+.hero.short .spec[data-row-start],
+.hero.tall .spec[data-row-start]{padding-left:2px}
+.hero.wide .spec[data-row-start]{padding-left:calc(3 * var(--u))}
+
+/* ---------- load-in ---------- */
+html.js .hero.pending .word,
+html.js .hero.pending .bikes,
+html.js .hero.pending .nav,
+html.js .hero.pending .arrow,
+html.js .hero.pending .panel{opacity:0}
+</style>
+</head>
+<body>
+
+<main class="hero wide pending" id="hero" aria-roledescription="carousel" aria-label="HalvenMotos paint colours">
+
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <h1 class="word" id="word">
+    <span class="sr-only">Ride out</span>
+    <svg id="wordSvg" viewBox="0 0 1357 198.5" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="198.5" font-size="283">RIDE OUT</text></svg>
+  </h1>
+
+  <canvas class="bikes" id="bikes" aria-hidden="true"></canvas>
+
+  <div class="drag" id="drag" aria-hidden="true"></div>
+
+  <header class="nav">
+    <button class="menu" type="button" aria-label="Menu">
+      <svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12"/></svg>
+    </button>
+    <p class="logo">HalvenMotos<sup>&reg;</sup></p>
+    <button class="contact" type="button">Contact Now</button>
+  </header>
+
+  <button class="arrow arrow-prev" id="prev" type="button" aria-label="Previous colour">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8H1.6M7 2.4 1.4 8 7 13.6"/></svg>
+  </button>
+  <button class="arrow arrow-next" id="next" type="button" aria-label="Next colour">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg>
+  </button>
+
+  <section class="panel" id="panel" aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <h2 class="panel-title" id="panelTitle">Bike Spec Details</h2>
+      <button class="panel-cta" type="button">View Full Specs</button>
+    </div>
+    <ul class="specs" id="specs">
+      <li class="spec">
+        <svg class="spec-icon" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 20.5S2 13.4 2 8.6a8 8 0 0 1 16 0c0 4.8-8 11.9-8 11.9z"/><path d="M10 13.6s-4.2-2.2-4.2-5.2a4.2 4.2 0 0 1 8.4 0c0 3-4.2 5.2-4.2 5.2z"/><circle cx="10" cy="8.5" r=".9"/></svg>
+        <dl class="spec-text"><dt>Range (per tank)</dt><dd>310 km</dd></dl>
+      </li>
+      <li class="spec">
+        <svg class="spec-icon" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 11.5V2.8a8.7 8.7 0 1 1-6.6 3z"/></svg>
+        <dl class="spec-text"><dt>Top Speed</dt><dd>299 km/h</dd></dl>
+      </li>
+      <li class="spec">
+        <svg class="spec-icon" viewBox="0 0 20 22" aria-hidden="true"><path d="M7.2 2h7.3l-2.4 6.6h5.2L6.8 20.4l2.1-7.8H3.3z"/></svg>
+        <dl class="spec-text"><dt>Acceleration</dt><dd>2.9 seconds</dd></dl>
+      </li>
+      <li class="spec">
+        <svg class="spec-icon" viewBox="0 0 20 22" aria-hidden="true"><circle cx="10" cy="11" r="2"/><path d="M10 9C6 7 6.2 2.6 9.4 2.4c3.4-.2 3.5 4 .6 6.6zM12 11c2-4 6.4-3.8 6.6-.6.2 3.4-4 3.5-6.6.6zM10 13c4 2 3.8 6.4.6 6.6-3.4.2-3.5-4-.6-6.6zM8 11c-2 4-6.4 3.8-6.6.6C1.2 8.2 5.4 8.1 8 11z"/></svg>
+        <dl class="spec-text"><dt>Cooling</dt><dd>Liquid</dd></dl>
+      </li>
+      <li class="spec">
+        <svg class="spec-icon" viewBox="0 0 22 22" aria-hidden="true"><path d="m8.6 14.4-6-7.3 4.6-3.8 3.8 4.6 3.8-4.6 4.6 3.8-6 7.3M4.5 9.4l4.6-3.8M17.5 9.4l-4.6-3.8"/><circle cx="11" cy="15.8" r="3.6"/><circle cx="11" cy="15.8" r=".9"/></svg>
+        <dl class="spec-text"><dt>Engine Layout</dt><dd>1200 cc V4</dd></dl>
+      </li>
+      <li class="spec">
+        <svg class="spec-icon" viewBox="0 0 20 22" aria-hidden="true"><path d="M5.4 12.2V5.6A3.6 3.6 0 0 1 9 2h2a3.6 3.6 0 0 1 3.6 3.6v6.6"/><path d="M5.4 12.2h9.2l2 3.2a1.5 1.5 0 0 1-1.3 2.3H4.7a1.5 1.5 0 0 1-1.3-2.3zM7.4 17.7v2.6M12.6 17.7v2.6"/></svg>
+        <dl class="spec-text"><dt>Seat Capacity</dt><dd>2 seats</dd></dl>
+      </li>
+    </ul>
+  </section>
+
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =======================================================================
+     1 · data
+     ======================================================================= */
+
+  var SHEET_WEBP = 'https://images.higgs.ai/?default=1&output=webp&url=' +
+    encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261122_131809_0c1477f1-f13a-4b07-84e4-6ad1f33c15c5.png') +
+    '&w=3840&q=85';
+  var SHEET_PNG = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261122_131809_0c1477f1-f13a-4b07-84e4-6ad1f33c15c5.png';
+
+  var SLIDES = [
+    { name: 'Magenta satin',  rgb: [120, 41, 86],  box: [92, 122, 1749, 992],
+      marks: [[1041, 265.5, 1120, 294.5, 7.5], [1053, 255, 1109, 275.5, 3.6]] },
+    { name: 'Deep sapphire',  rgb: [3, 56, 120],   box: [1972, 121, 3636, 996],
+      marks: [[2921, 266, 3002, 294.5, 7.5], [2940, 257.5, 2984, 275, 3.6]] },
+    { name: 'Cocoa copper',   rgb: [89, 52, 41],   box: [91, 1113, 1748, 1992],
+      marks: [[1035, 1258.5, 1118, 1288.5, 7.5], [1058, 1249.5, 1114, 1271.5, 3.6]] },
+    { name: 'Violet pearl',   rgb: [91, 68, 167],  box: [1970, 1111, 3636, 1991],
+      marks: [[2921, 1260.5, 3002, 1289, 7.5], [2939, 1252, 2995, 1272.5, 3.6]] }
+  ];
+
+  var LETTERS = [
+    ['R', 22.5, 185], ['I', 214.5, 245.5], ['D', 282.5, 464], ['E', 495, 640],
+    ['O', 760, 978], ['U', 1010, 1187], ['T', 1212, 1379.5]
+  ];
+
+  var STOP_ROWS = [0, 70, 120, 200, 248, 300, 380, 450, 530, 610, 700, 810];
+  var STOP_AMTS = [-0.34, -0.26, -0.20, -0.08, 0, 0.08, 0.21, 0.36, 0.53, 0.66, 0.755, 0.82];
+
+  var SIDE_SCALE = 740 / 1240;              // 0.596774…
+  var SIDE_SIGMA = 4.5;                     // px, at bike width 762
+  var MOVE_MS = 1400, HOLD_MS = 2000, BOOT_MS = 1000, FAILSAFE_MS = 6000;
+
+  var TEX_W = 2048, TEX_H = 1024;
+  var TEX_BIKE_L = 134, TEX_BIKE_W = 1780, TEX_GROUND = 960;
+  var TEX_CY = TEX_GROUND - (628 - 427) * TEX_BIKE_W / 762;   // ≈ 490.5
+
+  /* =======================================================================
+     2 · helpers
+     ======================================================================= */
+
+  var hero = document.getElementById('hero');
+  var dots = document.getElementById('dots');
+  var word = document.getElementById('word');
+  var wordSvg = document.getElementById('wordSvg');
+  var canvas = document.getElementById('bikes');
+  var surface = document.getElementById('drag');
+  var nav = document.querySelector('.nav');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var panel = document.getElementById('panel');
+  var specsList = document.getElementById('specs');
+  var status = document.getElementById('status');
+  var specItems = Array.prototype.slice.call(document.querySelectorAll('.spec'));
+
+  var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduced = reduceQuery.matches;
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function mod(n, m) { return ((n % m) + m) % m; }
+
+  /* cubic-bezier(0.51, 0, 0, 0.98) — bisected, 24 iterations, both ways. */
+  var EASE = (function () {
+    var x1 = 0.51, y1 = 0, x2 = 0, y2 = 0.98;
+    function A(a, b) { return 1 - 3 * b + 3 * a; }
+    function B(a, b) { return 3 * b - 6 * a; }
+    function C(a) { return 3 * a; }
+    function calc(t, a, b) { return ((A(a, b) * t + B(a, b)) * t + C(a)) * t; }
+    function solve(v, a, b) {
+      var lo = 0, hi = 1, t = v;
+      for (var i = 0; i < 24; i++) { t = (lo + hi) / 2; if (calc(t, a, b) < v) lo = t; else hi = t; }
+      return t;
+    }
+    return {
+      ease: function (x) { return calc(solve(clamp(x, 0, 1), x1, x2), y1, y2); },
+      inverse: function (y) { return calc(solve(clamp(y, 0, 1), y1, y2), x1, x2); }
+    };
+  })();
+
+  /* Sum of the 28 Vogel-spiral Gaussian weights, so the blur keeps both
+     colour and alpha (textures are premultiplied). */
+  var BLUR_NORM = (function () {
+    var sum = 0;
+    for (var i = 0; i < 28; i++) { var f = i + 0.5; sum += Math.exp(-2 * (f / 28)); }
+    return 1 / sum;
+  })();
+
+  /* =======================================================================
+     3 · layout — tiers, geometry, dots, background stops
+     ======================================================================= */
+
+  var L = null;
+
+  /* --- spec-row columns -------------------------------------------------
+     The tier tables give the preferred column count, but the labels and
+     values never wrap and the icon/padding sizes have pixel floors, so on
+     some windows the preferred count cannot fit inside the panel. Measure
+     the real max-content width of each candidate and keep the first that
+     fits: the design grid when it fits, fewer columns when it does not. */
+
+  var WIDE_TRACKS = 'minmax(max-content,186fr) minmax(max-content,223fr) ' +
+    'minmax(max-content,223fr) minmax(max-content,212fr) ' +
+    'minmax(max-content,229fr) minmax(max-content,176fr)';
+
+  function gridFor(tier, roomy, tablet, n) {
+    if (tier === 'wide' && n === 6) return [WIDE_TRACKS, ''];
+    if (tier === 'tall') {
+      var gap = n >= 3 ? (tablet ? '28px' : roomy ? '16px' : '12px') : (roomy ? '16px' : '7px');
+      return ['repeat(' + n + ',minmax(0,1fr))', gap];
+    }
+    return ['repeat(' + n + ',minmax(max-content,1fr))', n >= 6 ? '' : '3px'];
+  }
+
+  function markRows(columns) {
+    specItems.forEach(function (item, i) {
+      if (i % columns === 0) item.setAttribute('data-row-start', '');
+      else item.removeAttribute('data-row-start');
+    });
+  }
+
+  function fitColumns(tier, cols3, roomy, tablet) {
+    var preferred = tier === 'wide' ? 6 : (cols3 ? 3 : (tier === 'short' ? 6 : 2));
+    var chain = preferred === 6 ? [6, 3, 2] : (preferred === 3 ? [3, 2, 1] : [2, 1]);
+    var avail = specsList.getBoundingClientRect().width;
+    var chosen = chain[chain.length - 1];
+    specsList.style.width = 'max-content';
+    for (var i = 0; i < chain.length; i++) {
+      markRows(chain[i]);
+      specsList.style.gridTemplateColumns = 'repeat(' + chain[i] + ',max-content)';
+      if (specsList.getBoundingClientRect().width <= avail + 1) { chosen = chain[i]; break; }
+    }
+    specsList.style.width = '';
+    var grid = gridFor(tier, roomy, tablet, chosen);
+    specsList.style.gridTemplateColumns = grid[0];
+    specsList.style.rowGap = grid[1];
+    return chosen;
+  }
+
+  function rowToScreenY(row) {
+    var anchors = [[0, 0], [159, L.wordTop], [628, L.ground], [810, L.H]];
+    if (row <= anchors[0][0]) return clamp(anchors[0][1], 0, L.H);
+    for (var i = 1; i < anchors.length; i++) {
+      if (row <= anchors[i][0]) {
+        var a = anchors[i - 1], b = anchors[i];
+        var t = (row - a[0]) / (b[0] - a[0]);
+        return clamp(a[1] + (b[1] - a[1]) * t, 0, L.H);
+      }
+    }
+    return clamp(anchors[anchors.length - 1][1], 0, L.H);
+  }
+
+  function layout() {
+    var W = hero.clientWidth, H = hero.clientHeight;
+    if (!W || !H) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var ratio = W / H;
+
+    var tier, cols3 = false, narrow = false, roomy = false, tablet = false;
+    if (ratio < 1.2) {
+      tier = 'tall';
+      cols3 = W >= 560;
+      narrow = W < 360;
+      roomy = W < 560 && H >= 720;
+      tablet = W >= 580 && H >= 900;
+    } else if (H <= 500 || W < 900) {
+      tier = 'short';
+      cols3 = W < 840;
+    } else {
+      tier = 'wide';
+    }
+
+    /* --u, tier and modifier classes must land before panelTop is measured. */
+    var u = tier === 'wide' ? Math.min(W / 1440, H / 810) : 1;
+    hero.style.setProperty('--u', u + 'px');
+    hero.classList.remove('wide', 'short', 'tall', 'cols-3', 'narrow', 'roomy', 'tablet');
+    hero.classList.add(tier);
+    if (cols3) hero.classList.add('cols-3');
+    if (narrow) hero.classList.add('narrow');
+    if (roomy) hero.classList.add('roomy');
+    if (tablet) hero.classList.add('tablet');
+
+    var columns = fitColumns(tier, cols3, roomy, tablet);
+    var panelTop = panel.offsetTop;
+    var out = { W: W, H: H, dpr: dpr, tier: tier, u: u, columns: columns, panelTop: panelTop };
+
+    if (tier === 'tall') {
+      var navBottom = tablet ? 84 : 58;
+      var band = panelTop - navBottom;
+      var wordK = (W - 14) / 1357;
+      var bikeW = 0.92 * W;
+      var overlap = 0.34 * 198.5 * wordK;
+      var bikeH = 0.527 * bikeW;
+      var d = tablet ? 54 : (H >= 720 ? 44 : 38);
+      var gap = 12 + d;
+      var k = Math.min(1, (band - 16 - gap) / (overlap + bikeH));
+      var top = navBottom + (band - (overlap + bikeH) * k - gap) / 2;
+
+      out.wordW = 1357 * wordK * k;
+      out.wordLeft = (W - out.wordW) / 2;
+      out.wordTop = top;
+      out.capH = 198.5 * wordK * k;
+      out.bikeW = bikeW * k;
+      out.bikeCX = W / 2;
+      out.bikeCY = top + overlap * k + bikeH * k / 2;
+      out.ground = top + (overlap + bikeH) * k;
+      out.step = W / 2 - 0.022 * W + (out.bikeW * SIDE_SCALE) / 2;
+      out.arrowD = d;
+      out.arrowY = out.ground + 12 + d / 2;
+      out.arrowPrevX = W / 2 - 0.85 * d;
+      out.arrowNextX = W / 2 + 0.85 * d;
+    } else {
+      var ox, oy, g = u;
+      if (tier === 'short') {
+        var sBand = panelTop - 46;
+        g = Math.min(W / 1440, (sBand - 10) / 478);
+        oy = 46 + (sBand - 478 * g) / 2 - 150 * g;
+      } else {
+        oy = (H - 810 * g) * 0.5;
+        var room = panelTop - 8 - (oy + 628 * g);
+        if (room < 0) oy += room;
+      }
+      ox = W / 2 - 720 * g;
+
+      out.ox = ox; out.oy = oy;
+      out.wordLeft = ox + 22.5 * g;
+      out.wordTop = oy + 159 * g;
+      out.wordW = 1357 * g;
+      out.capH = 198.5 * g;
+      out.bikeCX = ox + 710 * g;
+      out.bikeCY = oy + 427 * g;
+      out.bikeW = 762 * g;
+      out.ground = oy + 628 * g;
+      out.step = 776 * g;
+      out.arrowD = Math.max(28, 36 * g);
+      out.arrowY = oy + 433 * g;
+      out.arrowPrevX = ox + 229 * g;
+      out.arrowNextX = ox + 1197.5 * g;
+    }
+
+    /* word box */
+    word.style.left = out.wordLeft + 'px';
+    word.style.top = out.wordTop + 'px';
+    word.style.width = out.wordW + 'px';
+    word.style.height = out.capH + 'px';
+    word.style.transform = 'none';
+
+    /* arrows */
+    [[prevBtn, out.arrowPrevX], [nextBtn, out.arrowNextX]].forEach(function (pair) {
+      pair[0].style.left = pair[1] + 'px';
+      pair[0].style.top = out.arrowY + 'px';
+      pair[0].style.width = out.arrowD + 'px';
+      pair[0].style.height = out.arrowD + 'px';
+    });
+
+    /* dot grid */
+    var s = out.bikeW / 762;
+    var tw = Math.max(22, 45.4 * s), th = Math.max(20, 41 * s);
+    dots.style.height = (out.wordTop + 0.75 * out.capH) + 'px';
+    dots.style.backgroundSize = tw + 'px ' + th + 'px';
+    dots.style.backgroundPosition = mod(W / 2 - tw / 2, tw) + 'px ' + (31 * s - th / 2) + 'px';
+
+    /* canvas backing store */
+    var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
+    if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+    if (renderer) renderer.resize(bw, bh, W, H);
+
+    out.reach = Math.ceil((W / 2 + 0.4 * out.bikeW) / out.step) + 1;
+    L = out;
+  }
+
+  /* =======================================================================
+     4 · background gradient
+     ======================================================================= */
+
+  var lastGradient = '';
+
+  function shade(rgb, t) {
+    if (t < 0) {
+      var k = 1 + t;
+      return [Math.round(rgb[0] * k), Math.round(rgb[1] * k), Math.round(rgb[2] * k)];
+    }
+    return [
+      Math.round(rgb[0] + (255 - rgb[0]) * t),
+      Math.round(rgb[1] + (255 - rgb[1]) * t),
+      Math.round(rgb[2] + (255 - rgb[2]) * t)
+    ];
+  }
+
+  function currentRGB() {
+    var i = Math.floor(pos), f = pos - i;
+    var a = SLIDES[mod(i, 4)].rgb, b = SLIDES[mod(i + 1, 4)].rgb;
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * f),
+      Math.round(a[1] + (b[1] - a[1]) * f),
+      Math.round(a[2] + (b[2] - a[2]) * f)
+    ];
+  }
+
+  function paintBackground() {
+    var rgb = currentRGB(), parts = [];
+    for (var i = 0; i < STOP_ROWS.length; i++) {
+      var c = shade(rgb, STOP_AMTS[i]);
+      parts.push('rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ') ' + rowToScreenY(STOP_ROWS[i]).toFixed(2) + 'px');
+    }
+    var g = 'linear-gradient(to bottom,' + parts.join(',') + ')';
+    if (g !== lastGradient) { hero.style.background = g; lastGradient = g; }
+  }
+
+  /* =======================================================================
+     5 · sheet → four bike textures
+     ======================================================================= */
+
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('image failed: ' + src)); };
+      img.src = src;
+    });
+  }
+
+  function bilinear(src, w, h, x, y) {
+    var x0 = clamp(Math.floor(x), 0, w - 1), y0 = clamp(Math.floor(y), 0, h - 1);
+    var x1 = Math.min(w - 1, x0 + 1), y1 = Math.min(h - 1, y0 + 1);
+    var fx = clamp(x - x0, 0, 1), fy = clamp(y - y0, 0, 1);
+    var i00 = (y0 * w + x0) * 4, i10 = (y0 * w + x1) * 4;
+    var i01 = (y1 * w + x0) * 4, i11 = (y1 * w + x1) * 4;
+    var out = [0, 0, 0];
+    for (var c = 0; c < 3; c++) {
+      var t = src[i00 + c] + (src[i10 + c] - src[i00 + c]) * fx;
+      var b = src[i01 + c] + (src[i11 + c] - src[i01 + c]) * fx;
+      out[c] = t + (b - t) * fy;
+    }
+    return out;
+  }
+
+  /* Paint out one stray mark, reading only from a pristine copy of the box.
+     Marks are given in sheet pixels, so the cut box origin is subtracted. */
+  function paintOutMark(data, src, w, h, mark, k, originX, originY) {
+    var x0 = mark[0] * k - originX, y0 = mark[1] * k - originY;
+    var x1 = mark[2] * k - originX, y1 = mark[3] * k - originY;
+    var half = mark[4] * k;
+    var dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
+    if (len < 1e-6) return;
+    var ux = dx / len, uy = dy / len, px = -uy, py = ux;
+    var pad = 18 * k, off = half + 2 * k, spread = 3 * k, soft = 1.5 * k, band = 2.5 * k, fade = 4 * k, edge = 3 * k;
+    var minX = Math.max(0, Math.floor(Math.min(x0, x1) - pad));
+    var maxX = Math.min(w - 1, Math.ceil(Math.max(x0, x1) + pad));
+    var minY = Math.max(0, Math.floor(Math.min(y0, y1) - pad));
+    var maxY = Math.min(h - 1, Math.ceil(Math.max(y0, y1) + pad));
+
+    function side(sx, sy) {
+      var a = bilinear(src, w, h, sx - ux * spread, sy - uy * spread);
+      var b = bilinear(src, w, h, sx, sy);
+      var c = bilinear(src, w, h, sx + ux * spread, sy + uy * spread);
+      return [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3];
+    }
+
+    for (var y = minY; y <= maxY; y++) {
+      for (var x = minX; x <= maxX; x++) {
+        var rx = x - x0, ry = y - y0;
+        var along = rx * ux + ry * uy, n = rx * px + ry * py;
+        var out = Math.max(-edge - along, along - len - edge, 0);
+        var bw = clamp((half + soft - Math.abs(n)) / band, 0, 1) * Math.max(0, 1 - out / fade);
+        if (bw <= 0) continue;
+        var ca = clamp(along, 0, len);
+        var cxp = x0 + ux * ca, cyp = y0 + uy * ca;
+        var up = side(cxp - px * off, cyp - py * off);
+        var dn = side(cxp + px * off, cyp + py * off);
+        var t = clamp((n + half) / (2 * half), 0, 1);
+        var i = (y * w + x) * 4;
+        for (var c = 0; c < 3; c++) {
+          var fill = up[c] + (dn[c] - up[c]) * t;
+          data[i + c] = src[i + c] + (fill - src[i + c]) * bw;
+        }
+      }
+    }
+  }
+
+  function shadowEllipse(ctx, cx, cy, rx, ry, A) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, ry / rx);
+    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    g.addColorStop(0, 'rgba(10,7,10,' + A + ')');
+    g.addColorStop(0.45, 'rgba(10,7,10,' + (A * 0.55) + ')');
+    g.addColorStop(1, 'rgba(10,7,10,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, rx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function buildTextures(img) {
+    var k = img.width / 3840;
+    return SLIDES.map(function (slide) {
+      var l = slide.box[0] * k, t = slide.box[1] * k;
+      var bw = Math.round((slide.box[2] - slide.box[0]) * k);
+      var bh = Math.round((slide.box[3] - slide.box[1]) * k);
+
+      var cut = document.createElement('canvas');
+      cut.width = bw; cut.height = bh;
+      var cx = cut.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, l, t, bw, bh, 0, 0, bw, bh);
+      var image = cx.getImageData(0, 0, bw, bh);
+      var data = image.data;
+
+      /* cut haze and solidify the body */
+      for (var i = 3; i < data.length; i += 4) {
+        var a = data[i];
+        data[i] = a < 8 ? 0 : Math.min(255, (a - 6) * 255 / 236);
+      }
+
+      var pristine = new Uint8ClampedArray(data);
+      slide.marks.forEach(function (mark) { paintOutMark(data, pristine, bw, bh, mark, k, l, t); });
+      cx.putImageData(image, 0, 0);
+
+      /* compose the power-of-two texture */
+      var tex = document.createElement('canvas');
+      tex.width = TEX_W; tex.height = TEX_H;
+      var tx = tex.getContext('2d');
+      shadowEllipse(tx, 1024, 954, 1010, 58, 0.30);
+      shadowEllipse(tx, 1024, 956, 720, 34, 0.26);
+      shadowEllipse(tx, TEX_BIKE_L + 0.158 * TEX_BIKE_W, 957, 300, 26, 0.85);
+      shadowEllipse(tx, TEX_BIKE_L + 0.843 * TEX_BIKE_W, 957, 300, 26, 0.85);
+      tx.imageSmoothingEnabled = true;
+      tx.imageSmoothingQuality = 'high';
+      var drawH = TEX_BIKE_W * (bh / bw);
+      tx.drawImage(cut, TEX_BIKE_L, TEX_GROUND - drawH, TEX_BIKE_W, drawH);
+      return tex;
+    });
+  }
+
+  /* =======================================================================
+     6 · renderer (WebGL, with a 2D fallback)
+     ======================================================================= */
+
+  var VS = [
+    'attribute vec2 aPos;',
+    'attribute vec2 aUv;',
+    'uniform vec2 uRes;',
+    'varying vec2 vUv;',
+    'void main(){',
+    '  vUv = aUv;',
+    '  gl_Position = vec4((aPos.x / uRes.x) * 2.0 - 1.0, 1.0 - (aPos.y / uRes.y) * 2.0, 0.0, 1.0);',
+    '}'
+  ].join('\n');
+
+  var FS = [
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform float uSigma;',
+    'uniform vec2 uRadius;',
+    'uniform float uBias;',
+    'uniform float uNorm;',
+    'void main(){',
+    '  if (uSigma <= 0.06) { gl_FragColor = texture2D(uTex, vUv, -0.35); return; }',
+    '  vec4 sum = vec4(0.0);',
+    '  for (int i = 0; i < 28; i++) {',
+    '    float f = float(i) + 0.5;',
+    '    float r = sqrt(f / 28.0);',
+    '    float a = f * 2.399963;',
+    '    float w = exp(-2.0 * r * r);',
+    '    vec2 off = vec2(cos(a), sin(a)) * r * uRadius;',
+    '    sum += texture2D(uTex, vUv + off, uBias) * w;',
+    '  }',
+    '  gl_FragColor = sum * uNorm;',
+    '}'
+  ].join('\n');
+
+  var renderer = null;
+  var textures = null;
+
+  function compile(gl, type, src) {
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) || 'shader');
+    return sh;
+  }
+
+  function initRenderer() {
+    var opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false };
+    var gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
+
+    if (gl) {
+      try {
+        var program = gl.createProgram();
+        gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VS));
+        gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FS));
+        gl.bindAttribLocation(program, 0, 'aPos');
+        gl.bindAttribLocation(program, 1, 'aUv');
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('link');
+        gl.useProgram(program);
+
+        var buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.enableVertexAttribArray(0);
+        gl.enableVertexAttribArray(1);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+        gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+
+        var aniso = gl.getExtension('EXT_texture_filter_anisotropic') ||
+                    gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+        var maxAniso = aniso ? Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 0;
+
+        var texs = textures.map(function (src) {
+          var t = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          if (aniso && maxAniso > 0) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
+          gl.generateMipmap(gl.TEXTURE_2D);
+          return t;
+        });
+
+        gl.disable(gl.DEPTH_TEST);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.clearColor(0, 0, 0, 0);
+
+        renderer = {
+          kind: 'gl',
+          gl: gl,
+          texs: texs,
+          buffer: buffer,
+          data: new Float32Array(24),
+          u: {
+            res: gl.getUniformLocation(program, 'uRes'),
+            tex: gl.getUniformLocation(program, 'uTex'),
+            sigma: gl.getUniformLocation(program, 'uSigma'),
+            radius: gl.getUniformLocation(program, 'uRadius'),
+            bias: gl.getUniformLocation(program, 'uBias'),
+            norm: gl.getUniformLocation(program, 'uNorm')
+          },
+          resize: function (bw, bh, w, h) { gl.viewport(0, 0, bw, bh); gl.uniform2f(this.u.res, w, h); },
+          draw: function (quads, W, H) {
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            for (var i = 0; i < quads.length; i++) {
+              var q = quads[i], d = this.data;
+              var x0 = q.left, y0 = q.top, x1 = q.left + q.w, y1 = q.top + q.h;
+              var u0 = q.u0, v0 = q.v0, u1 = q.u1, v1 = q.v1;
+              d[0] = x0;  d[1] = y0;  d[2] = u0;  d[3] = v0;
+              d[4] = x1;  d[5] = y0;  d[6] = u1;  d[7] = v0;
+              d[8] = x0;  d[9] = y1;  d[10] = u0; d[11] = v1;
+              d[12] = x1; d[13] = y0; d[14] = u1; d[15] = v0;
+              d[16] = x1; d[17] = y1; d[18] = u1; d[19] = v1;
+              d[20] = x0; d[21] = y1; d[22] = u0; d[23] = v1;
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, d);
+              gl.activeTexture(gl.TEXTURE0);
+              gl.bindTexture(gl.TEXTURE_2D, this.texs[q.slide]);
+              gl.uniform1i(this.u.tex, 0);
+              gl.uniform1f(this.u.sigma, q.sigma);
+              gl.uniform2f(this.u.radius, q.radiusX, q.radiusY);
+              gl.uniform1f(this.u.bias, q.bias);
+              gl.uniform1f(this.u.norm, BLUR_NORM);
+              gl.drawArrays(gl.TRIANGLES, 0, 6);
+            }
+          }
+        };
+        renderer.resize(canvas.width, canvas.height, L ? L.W : 1, L ? L.H : 1);
+        return;
+      } catch (err) {
+        renderer = null;
+      }
+    }
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    renderer = {
+      kind: '2d',
+      ctx: ctx,
+      resize: function () {},
+      draw: function (quads) {
+        var dpr = L ? L.dpr : 1;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < quads.length; i++) {
+          var q = quads[i];
+          ctx.filter = q.sigma > 0.06 ? 'blur(' + (q.sigma * dpr) + 'px)' : 'none';
+          ctx.drawImage(textures[q.slide], q.left * dpr, q.top * dpr, q.w * dpr, q.h * dpr);
+        }
+        ctx.filter = 'none';
+      }
+    };
+  }
+
+  canvas.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault();
+    renderer = null;
+    clearHold();
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }, false);
+
+  canvas.addEventListener('webglcontextrestored', function () {
+    if (!textures) return;
+    initRenderer();
+    if (L) renderer && renderer.resize(canvas.width, canvas.height, L.W, L.H);
+    requestFrame();
+    refreshAutoplay();
+  }, false);
+
+  /* =======================================================================
+     7 · the carousel: one progress value
+     ======================================================================= */
+
+  var pos = 0;
+  var move = null;          /* { from, to, start, dur } */
+  var queued = 0;
+  var queuedTell = false;
+  var dragging = false;
+  var drag = null;
+  var raf = 0;
+  var announcedIndex = 0;
+
+  function quads() {
+    if (!L) return [];
+    var out = [];
+    var base = Math.round(pos);
+    for (var i = base - L.reach; i <= base + L.reach; i++) {
+      var o = i - pos;
+      var t = Math.min(1, Math.abs(o));
+      var s = 1 + (SIDE_SCALE - 1) * t;
+      var cx = L.bikeCX + o * L.step;
+      var q = L.bikeW * s / TEX_BIKE_W;
+      var w = TEX_W * q, h = TEX_H * q;
+      var left = cx - (TEX_W / 2) * q;
+      var top = L.bikeCY - TEX_CY * q;
+      if (left > L.W + 20 || left + w < -20 || top > L.H + 20 || top + h < -20) continue;
+      var sigma = SIDE_SIGMA * (L.bikeW / 762) * t;
+      var grow = sigma > 0.06 ? 2.2 * sigma : 0;
+      out.push({
+        slide: mod(i, 4),
+        dist: Math.abs(o),
+        left: left - grow, top: top - grow,
+        w: w + grow * 2, h: h + grow * 2,
+        u0: -grow / w, v0: -grow / h,
+        u1: 1 + grow / w, v1: 1 + grow / h,
+        sigma: sigma,
+        radiusX: (2 * sigma) / w,
+        radiusY: (2 * sigma) / h,
+        bias: Math.log(Math.max(1, sigma * L.dpr * 0.55)) / Math.LN2
+      });
+    }
+    out.sort(function (a, b) { return b.dist - a.dist; });
+    return out;
+  }
+
+  function paint() {
+    if (!L) return;
+    paintBackground();
+    if (renderer && textures) renderer.draw(quads(), L.W, L.H);
+  }
+
+  function tick(now) {
+    if (!move) return;
+    var x = move.dur <= 0 ? 1 : clamp((now - move.start) / move.dur, 0, 1);
+    pos = move.from + (move.to - move.from) * EASE.ease(x);
+    if (x >= 1) {
+      pos = move.to;
+      move = null;
+      if (queued) {
+        var step = queued, say = queuedTell;
+        queued = 0;
+        queuedTell = false;
+        beginStep(step, say);
+      } else {
+        refreshAutoplay();
+      }
+    }
+  }
+
+  function frame(now) {
+    raf = 0;
+    tick(now);
+    paint();
+    if (move || dragging) requestFrame();
+  }
+
+  function requestFrame() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  function beginStep(dir, announce) {
+    if (dragging) return;
+    if (move) { queued = dir; queuedTell = announce; return; }   /* one queued step only */
+    var from = Math.round(pos), to = from + dir;
+    if (announce) tell(mod(to, 4));
+    move = { from: from, to: to, start: performance.now(), dur: reduced ? 0 : MOVE_MS };
+    clearHold();
+    requestFrame();
+  }
+
+  function tell(index) {
+    if (index === announcedIndex && status.textContent) return;
+    announcedIndex = index;
+    status.textContent = SLIDES[index].name;
+  }
+
+  /* ---- arrows ---- */
+  function onArrow(dir) { return function () { beginStep(dir, true); }; }
+  prevBtn.addEventListener('click', onArrow(-1));
+  nextBtn.addEventListener('click', onArrow(1));
+
+  /* =======================================================================
+     8 · autoplay
+     ======================================================================= */
+
+  var holdTimer = 0, armed = false, pointerHeld = false, focusHeld = false;
+
+  function clearHold() { if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; } }
+
+  function refreshAutoplay() {
+    clearHold();
+    if (!armed || reduced || !renderer) return;
+    if (move || dragging) return;                    /* only ever at rest */
+    if (document.hidden || pointerHeld || focusHeld) return;
+    holdTimer = setTimeout(function () {
+      holdTimer = 0;
+      beginStep(1, false);
+    }, HOLD_MS);
+  }
+
+  document.addEventListener('visibilitychange', function () { refreshAutoplay(); });
+
+  document.addEventListener('focusin', function () {
+    var el = document.activeElement;
+    focusHeld = !!(el && el.matches && el.matches(':focus-visible'));
+    if (focusHeld) clearHold();
+  });
+
+  document.addEventListener('focusout', function () {
+    setTimeout(function () {
+      var el = document.activeElement;
+      focusHeld = !!(el && el !== document.body && el.matches && el.matches(':focus-visible'));
+      refreshAutoplay();
+    }, 0);
+  });
+
+  function onReduceChange() {
+    reduced = reduceQuery.matches;
+    if (reduced) { clearHold(); if (move) { pos = move.to; move = null; } }
+    paint();
+    refreshAutoplay();
+  }
+  if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', onReduceChange);
+  else if (reduceQuery.addListener) reduceQuery.addListener(onReduceChange);
+
+  /* =======================================================================
+     9 · drag, flick and tap
+     ======================================================================= */
+
+  surface.addEventListener('pointerdown', function (e) {
+    if (drag) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = {
+      id: e.pointerId,
+      x0: e.clientX, y0: e.clientY,
+      pos0: pos,
+      active: false,
+      interrupted: move ? move.to : null,
+      startSlide: mod(Math.round(pos), 4),
+      trail: [],
+      lastMove: performance.now()
+    };
+    move = null;
+    queued = 0;
+    queuedTell = false;
+    clearHold();
+    pointerHeld = true;
+    try { surface.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  surface.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id || !L) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.active) {
+      if (Math.hypot(dx, dy) <= 5 || Math.abs(dx) <= Math.abs(dy)) return;
+      drag.active = true;
+      dragging = true;
+      surface.classList.add('grabbing');
+    }
+    pos = drag.pos0 - dx / L.step;
+    var now = performance.now();
+    drag.trail.push({ t: now, x: e.clientX });
+    while (drag.trail.length && now - drag.trail[0].t > 90) drag.trail.shift();
+    drag.lastMove = now;
+    requestFrame();
+  });
+
+  function joinCurve(target) {
+    if (reduced) { pos = target; move = null; paint(); refreshAutoplay(); return; }
+    var remaining = Math.min(1, Math.abs(target - pos));
+    var dir = Math.sign(target - pos);
+    if (dir === 0) { pos = target; move = null; paint(); refreshAutoplay(); return; }
+    move = {
+      from: target - dir,
+      to: target,
+      start: performance.now() - EASE.inverse(1 - remaining) * MOVE_MS,
+      dur: MOVE_MS
+    };
+    requestFrame();
+  }
+
+  function endDrag(e) {
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    dragging = false;
+    pointerHeld = false;
+    surface.classList.remove('grabbing');
+    try { surface.releasePointerCapture(d.id); } catch (err) {}
+
+    var cancelled = !!e && e.type === 'pointercancel';
+
+    if (!d.active) {
+      /* tap: resume whatever the pointer interrupted, else settle */
+      joinCurve(d.interrupted !== null ? d.interrupted : Math.round(pos));
+    } else {
+      var now = performance.now(), speed = 0;
+      if (d.trail.length > 1 && now - d.lastMove < 90) {
+        var a = d.trail[0], b = d.trail[d.trail.length - 1];
+        if (b.t - a.t > 0) speed = (b.x - a.x) / (b.t - a.t);
+      }
+      var target = Math.round(pos);
+      if (Math.abs(speed) > 0.45 && !cancelled) target = speed < 0 ? Math.ceil(pos) : Math.floor(pos);
+      var landed = mod(target, 4);
+      if (landed !== d.startSlide) tell(landed);
+      joinCurve(target);
+    }
+    refreshAutoplay();
+  }
+
+  surface.addEventListener('pointerup', endDrag);
+  surface.addEventListener('pointercancel', endDrag);
+  surface.addEventListener('lostpointercapture', endDrag);
+
+  /* =======================================================================
+     10 · the word
+     ======================================================================= */
+
+  function fitWord() {
+    var ctx = document.createElement('canvas').getContext('2d');
+    var stack = '"Albert Sans", Arial, sans-serif';
+    ctx.font = '450 100px ' + stack;
+    var probe = ctx.measureText('T');
+    if (!probe || !probe.actualBoundingBoxAscent) return false;
+    var size = 100 * 198.5 / probe.actualBoundingBoxAscent;
+    ctx.font = '450 ' + size + 'px ' + stack;
+
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var frag = document.createDocumentFragment();
+    LETTERS.forEach(function (entry) {
+      var ch = entry[0], left = entry[1], right = entry[2];
+      var m = ctx.measureText(ch);
+      var span = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+      if (!span) return;
+      var sx = (right - left) / span;
+      var text = document.createElementNS(svgNS, 'text');
+      text.setAttribute('font-size', size);
+      text.setAttribute('transform',
+        'translate(' + (left - 22.5 + m.actualBoundingBoxLeft * sx) + ',198.5) scale(' + sx + ',1)');
+      text.textContent = ch;
+      frag.appendChild(text);
+    });
+    if (!frag.childNodes.length) return false;
+    while (wordSvg.firstChild) wordSvg.removeChild(wordSvg.firstChild);
+    wordSvg.appendChild(frag);
+    return true;
+  }
+
+  var fontTask = (function () {
+    function done() { try { fitWord(); } catch (err) {} }
+    if (!document.fonts || !document.fonts.load) { return Promise.resolve().then(done); }
+    return document.fonts.load('450 100px "Albert Sans"', 'RIDE OUT')
+      .then(function () { return document.fonts.ready; })
+      .catch(function () {})
+      .then(done);
+  })();
+
+  /* =======================================================================
+     11 · load sequence
+     ======================================================================= */
+
+  var revealed = false;
+  var failsafe = setTimeout(reveal, FAILSAFE_MS);
+
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    clearTimeout(failsafe);
+    requestAnimationFrame(function () {
+      hero.classList.remove('pending');
+      layout();
+      paint();
+      if (!reduced) {
+        [[word, 0], [canvas, 60], [nav, 120], [prevBtn, 150], [nextBtn, 150], [panel, 150]]
+          .forEach(function (entry) {
+            if (!entry[0].animate) return;
+            entry[0].animate(
+              [{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }],
+              { duration: 850, easing: 'cubic-bezier(.22,1,.36,1)', delay: entry[1], fill: 'backwards' }
+            );
+          });
+      }
+      setTimeout(function () { armed = true; refreshAutoplay(); }, BOOT_MS);
+    });
+  }
+
+  var sheetTask = loadImage(SHEET_WEBP)
+    .catch(function () { return loadImage(SHEET_PNG); })
+    .then(function (img) {
+      textures = buildTextures(img);
+      initRenderer();
+      layout();
+      paint();
+    })
+    .catch(function () { textures = null; renderer = null; });
+
+  Promise.all([fontTask, sheetTask]).then(reveal, reveal);
+
+  /* =======================================================================
+     12 · resize
+     ======================================================================= */
+
+  var resizeScheduled = false;
+  function onResize() {
+    if (resizeScheduled) return;
+    resizeScheduled = true;
+    requestAnimationFrame(function () {
+      resizeScheduled = false;
+      layout();
+      paint();
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(onResize).observe(hero);
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+
+  layout();
+  paint();
+})();
+</script>
+</body>
+</html>
