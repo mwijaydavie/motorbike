@@ -10,7 +10,7 @@
   ::view-transition-group(altraware-masthead), ::view-transition-new(altraware-masthead) { animation: none; }
   ::view-transition-old(altraware-masthead) { display: none; }
 
-  .hero-scene { animation: campaign-focus 1.65s var(--ease) both; }
+  .hero-track { animation: campaign-focus 1.65s var(--ease) both; }
   .hero-sweep::after {
     content: '';
     position: absolute;
@@ -28,9 +28,9 @@
   .hero-eyebrow { animation: detail-in .66s .08s var(--ease) both; }
   .hero-lead { animation: detail-in .69s .27s var(--ease) both; }
   .hero-buttons { animation: detail-in .69s .38s var(--ease) both; }
-  .hero-bottom, .hero-register { animation: detail-in .64s .4s var(--ease) both; }
-  .hero-id-rule { transform-origin: left; animation: route-line .9s .49s var(--ease) both; }
-  .hero-controls[data-shifting='true'] .scene-count i { transform-origin: left; animation: route-line .85s linear both; }
+  .hero-panel, .hero-mark { animation: detail-in .64s .4s var(--ease) both; }
+  .hero-ground { transform-origin: center; animation: route-line .9s .49s var(--ease) both; }
+  .hero-controls[data-busy] .scene-count i { transform-origin: left; animation: route-line .85s linear both; }
 
   .chapter-title, .product-title { animation: chapter-in .72s .025s var(--ease) both; }
   :is(.chapter-note, .product-visual, .parts-art, .story-play) { animation: detail-in .7s .09s var(--ease) both; }

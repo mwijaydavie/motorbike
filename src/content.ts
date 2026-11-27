@@ -72,6 +72,22 @@ export const bikes: Bike[] = [
   },
 ];
 
+/** Home hero: one slide per photographed model, in catalogue order.
+    `flip` mirrors a cutout so the whole fleet faces one way; `scale` is the
+    model's presence in the stage; `wash` paints the page — deep top,
+    saturated band behind the word, pale floor under the tyres. */
+export interface HeroSlide {
+  id: string;
+  flip?: boolean;
+  scale?: number;
+  wash: readonly [string, string, string];
+}
+export const heroSlides: HeroSlide[] = [
+  { id: MODEL_IDS.xpress, flip: true, scale: 0.87, wash: ['#0a101d', '#1d4f9b', '#93a6bf'] },
+  { id: MODEL_IDS.adventure, scale: 1, wash: ['#151009', '#8a6a2e', '#b5a37b'] },
+  { id: MODEL_IDS.utility, scale: 0.97, wash: ['#180b0e', '#7d202c', '#ab8085'] },
+];
+
 export const parts = [
   { id: 'engine', label: text('Engine & service', 'Injini na matengenezo'), examples: text('Cylinder kits, filters & spark plugs', 'Silinda, vichujio na plagi') },
   { id: 'drive', label: text('Chains & sprockets', 'Minyororo na sproketi'), examples: text('Drive chains & sprocket kits', 'Minyororo na seti za sproketi') },

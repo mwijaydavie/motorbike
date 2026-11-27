@@ -67,8 +67,11 @@ export function pageMeta(page: Page, lang: Language) {
   if (page.kind === 'bike') {
     const { bike } = page;
     const model = bike.brand && !bike.name.startsWith(bike.brand) ? `${bike.brand} ${bike.name}` : bike.name;
-    return { title: `${model} — Altraware Motors`, description: bike.detail[lang], image: bike.image ?? '/media/open-road.webp' };
+    return { title: `${model} — Altraware Motors`, description: bike.detail[lang], image: bike.image ?? '/media/open-road.webp', preload: undefined as string[] | undefined };
   }
   const [title, description, image] = meta[page.kind];
-  return { title: title[lang] + (page.kind === 'home' ? '' : ' — Altraware Motors'), description: description[lang], image };
+  // React hoists a preload for the hero cutouts itself; the story photograph
+  // is the only above-the-fold image that needs an explicit hint.
+  const preload = page.kind === 'story' ? [image] : undefined;
+  return { title: title[lang] + (page.kind === 'home' ? '' : ' — Altraware Motors'), description: description[lang], image, preload };
 }
