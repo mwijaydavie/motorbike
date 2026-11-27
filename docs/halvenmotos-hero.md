@@ -1,16 +1,21 @@
 # HalvenMotos — Ride Out hero
 
-A single-file, one-screen paint carousel for a fictional superbike maker. No build
-step, no libraries: plain HTML + CSS + vanilla JS, one WebGL canvas for the bikes
-(2D canvas fallback) and the Web Animations API for the load-in.
+A single-file, one-screen paint carousel for a fictional superbike maker. No
+libraries: plain HTML + CSS + vanilla JS, one WebGL canvas for the bikes (2D
+canvas fallback) and the Web Animations API for the load-in.
+
+The whole page is [`public/halvenmotos.html`](../public/halvenmotos.html). It is a
+static file with no imports, so Vite copies it into `dist/` untouched and it is
+served at **`/halvenmotos`** (the project uses `cleanUrls`). It shares nothing
+with the storefront bundle — no React, no GSAP, no shared CSS.
 
 ```sh
-node scripts/serve-hero.mjs 4173   # then open http://localhost:4173/
+node scripts/serve-hero.mjs 4173   # serves public/ with the hero at "/"
 ```
 
-`index.html` is the whole page. Opening the file directly over `file://` also
-works, but the bike sheet is fetched with `crossOrigin="anonymous"`, so serve it
-over HTTP if a browser blocks the request.
+Opening the file directly over `file://` also works, but the bike sheet is fetched
+with `crossOrigin="anonymous"`, so serve it over HTTP if a browser blocks the
+request.
 
 ## What is on screen
 

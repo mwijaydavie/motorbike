@@ -1,11 +1,12 @@
 // Zero-dependency static server for the standalone HalvenMotos hero.
 // Usage: node scripts/serve-hero.mjs [port]
+// Serves public/ with the hero at "/", so the page opens on the bare preview URL.
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 
-const root = resolve(import.meta.dirname, '..', 'halvenmotos');
+const root = resolve(import.meta.dirname, '..', 'public');
 const port = Number(process.argv[2] ?? 4173);
 
 const types = {
@@ -18,6 +19,7 @@ const types = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
   '.woff2': 'font/woff2',
 };
 
@@ -25,10 +27,10 @@ createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? '/', 'http://preview.invalid');
     let pathname = decodeURIComponent(url.pathname);
-    if (pathname.endsWith('/')) pathname += 'index.html';
+    if (pathname === '/') pathname = '/halvenmotos.html';
     const file = resolve(join(root, normalize(pathname)));
     if (!file.startsWith(root)) {
-      res.writeHead(403).end('Forbidden');
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Forbidden');
       return;
     }
     const info = await stat(file).catch(() => null);
